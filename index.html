@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="PradumnaFx — Elite Professional Video Editor, Motion Designer & Content Creator. Transforming raw footage into cinematic stories, viral content and premium visual experiences.">
+  <meta name="keywords"
+    content="video editor, motion designer, content creator, PradumnaFx, cinematic, video editing, after effects, premiere pro">
+  <meta name="author" content="PradumnaFx">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:title" content="PradumnaFx — Elite Video Editor & Motion Designer">
+  <meta property="og:description"
+    content="Transforming raw footage into cinematic stories, viral content and premium visual experiences.">
+  <meta property="og:type" content="website">
+  <title>PradumnaFx — Elite Video Editor & Motion Designer</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Lenis CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/lenis@latest/dist/lenis.css" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/software.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+  <link rel="stylesheet" href="css/stats.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/social.css">
+  <link rel="stylesheet" href="css/footer.css">
+
+  <!-- Inline critical styles for nav -->
+  <style>
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 300;
+      padding: 1.25rem 0;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, padding 0.4s ease;
+    }
+
+    .nav-scrolled {
+      background: rgba(5, 5, 5, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0.75rem 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+    }
+
+    .nav-logo {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #A1A1AA;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 1px;
+      background: linear-gradient(90deg, #8B5CF6, #3B82F6);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.5rem 1.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+      border-radius: 9999px;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.35);
+    }
+
+    .nav-mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .nav-mobile-toggle span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: #A1A1AA;
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .nav-mobile-toggle.active span:nth-child(1) {
+      transform: rotate(45deg) translate(4px, 5px);
+    }
+
+    .nav-mobile-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-mobile-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(4px, -5px);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: rgba(5, 5, 5, 0.95);
+        backdrop-filter: blur(20px);
+        padding: 1.5rem;
+        gap: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-mobile-toggle {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-outer"></div>
+  <div class="cursor-inner"></div>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="preloader-logo">PRADUMNAFX</div>
+    <div class="preloader-bar">
+      <div class="preloader-progress"></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">PradumnaFx</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" class="nav-link">Home</a></li>
+        <li><a href="#software" class="nav-link">Skills</a></li>
+        <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+        <li><a href="#stats" class="nav-link">Stats</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+      </ul>
+      <button class="nav-mobile-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       SECTION 1 — HERO / ABOUT
+       ============================================ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <canvas class="hero-gradient-canvas" id="heroGradientCanvas"></canvas>
+      <div class="hero-mouse-light"></div>
+      <canvas class="hero-particles" id="heroParticles"></canvas>
+    </div>
+
+    <!-- Floating Glass Layers -->
+    <div class="hero-glass-layer hero-glass-1"></div>
+    <div class="hero-glass-layer hero-glass-2"></div>
+    <div class="hero-glass-layer hero-glass-3"></div>
+    <div class="hero-glass-layer hero-glass-4"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Available for Work
+      </div>
+
+      <h1 class="hero-title">PRADUMNAFX</h1>
+
+      <div class="hero-roles">
+        <span class="hero-role">Professional Video Editor</span>
+        <span class="hero-role-divider"></span>
+        <span class="hero-role">Motion Designer</span>
+        <span class="hero-role-divider"></span>
+        <span class="hero-role">Content Creator</span>
+      </div>
+
+      <p class="hero-description">
+        Transforming raw footage into cinematic stories, viral content and premium visual experiences.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#portfolio" class="btn btn-primary" data-cursor-hover>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3" />
+          </svg>
+          View Portfolio
+        </a>
+        <a href="#contact" class="btn btn-glass" data-cursor-hover>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          Contact Me
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span class="scroll-text">Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 2 — 3D SOFTWARE SHOWCASE
+       ============================================ -->
+  <section class="section software" id="software">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Creative Arsenal</span>
+        <h2 class="section-title">Mastered <span class="text-gradient">Software</span></h2>
+        <p class="section-desc">Industry-leading tools wielded with precision and expertise to deliver exceptional
+          results.</p>
+      </div>
+
+      <div class="software-ambient-glow"></div>
+
+      <div class="software-grid">
+        <!-- Premiere Pro -->
+        <div class="software-badge" data-cursor-hover>
+          <div class="software-badge-icon">
+            <img src="assets/icons/premiere-pro.png" alt="Adobe Premiere Pro" loading="lazy">
+          </div>
+          <span class="software-badge-name">Premiere Pro</span>
+          <span class="software-badge-type">Motion Graphics</span>
+          <div class="reflection"></div>
+        </div>
+
+        <!-- After Effects -->
+        <div class="software-badge" data-cursor-hover>
+          <div class="software-badge-icon">
+            <img src="assets/icons/after-effects.png" alt="Adobe After Effects" loading="lazy">
+          </div>
+          <span class="software-badge-name">After Effects</span>
+          <span class="software-badge-type">Video Editing</span>
+          <div class="reflection"></div>
+        </div>
+
+
+        <!-- DaVinci Resolve -->
+        <div class="software-badge" data-cursor-hover>
+          <div class="software-badge-icon">
+            <img src="assets/icons/davinci-resolve.png" alt="DaVinci Resolve" loading="lazy">
+          </div>
+          <span class="software-badge-name">DaVinci Resolve</span>
+          <span class="software-badge-type">Color Grading Learning</span>
+          <div class="reflection"></div>
+        </div>
+
+        <!-- CapCut -->
+        <div class="software-badge" data-cursor-hover>
+          <div class="software-badge-icon">
+            <img src="assets/icons/capcut.png" alt="CapCut Pro" loading="lazy">
+          </div>
+          <span class="software-badge-name">CapCut</span>
+          <span class="software-badge-type">Short-form Editing</span>
+          <div class="reflection"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 3 — VIDEO PORTFOLIO
+       ============================================ -->
+  <section class="section" id="portfolio">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Selected Work</span>
+        <h2 class="section-title">Creative <span class="text-gradient">Portfolio</span></h2>
+        <p class="section-desc">A curated collection of cinematic edits, viral content, and premium visual storytelling.
+        </p>
+      </div>
+
+      <!-- Filters -->
+      <div class="portfolio-filters">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+      </div>
+
+      <!-- Video Grid -->
+      <div class="portfolio-grid">
+        <!-- Card 1 -->
+        <div class="video-card" data-category="reels" data-title="Urban Rhythm" data-color="#E91E63">
+          <div class="video-card-bg"
+            style="background: linear-gradient(135deg, #1a0a2e 0%, #16213e 50%, #0f3460 100%);"></div>
+          <div class="video-card-overlay"></div>
+          <div class="video-card-play">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+          </div>
+          <div class="video-card-info">
+            <div class="video-card-title">Urban Rhythm</div>
+            <div class="video-card-category">Reels</div>
+            <div class="video-card-platform">Instagram</div>
+          </div>
+          <div class="reflection"></div>
+        </div>
+        <!-- Card 2 -->
+        <div class="video-card" data-category="motion" data-title="Neon Genesis" data-color="#9C27B0">
+          <div class="video-card-bg" style="background: linear-gradient(135deg, #2d1b69 0%, #11998e 100%);"></div>
+          <div class="video-card-overlay"></div>
+          <div class="video-card-play">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+          </div>
+          <div class="video-card-info">
+            <div class="video-card-title">Neon Genesis</div>
+            <div class="video-card-category">Motion Graphics</div>
+            <div class="video-card-platform">YouTube</div>
+          </div>
+          <div class="reflection"></div>
+        </div>
+        <!-- Card 3 -->
+        <div class="video-card" data-category="commercial" data-title="Brand Luxe" data-color="#FF9800">
+          <div class="video-card-bg" style="background: linear-gradient(135deg, #434343 0%, #000000 100%);"></div>
+          <div class="video-card-overlay"></div>
+          <div class="video-card-play">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+          </div>
+          <div class="video-card-info">
+            <div class="video-card-title">Brand Luxe</div>
+            <div class="video-card-category">Commercial Ads</div>
+            <div class="video-card-platform">Multi-platform</div>
+          </div>
+          <div class="reflection"></div>
+        </div>
+        <!-- Card 4 -->
+        <div class="video-card" data-category="cinematic" data-title="Golden Hour" data-color="#FF5722">
+          <div class="video-card-bg"
+            style="background: linear-gradient(135deg, #3a1c71 0%, #d76d77 50%, #ffaf7b 100%);"></div>
+          <div class="video-card-overlay"></div>
+          <div class="video-card-play">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+          </div>
+          <div class="video-card-info">
+            <div class="video-card-title">Golden Hour</div>
+            <div class="video-card-category">Cinematic Edits</div>
+            <div class="video-card-platform">YouTube</div>
+          </div>
+          <div class="reflection"></div>
+        </div>
+        <!-- Card 5 -->
+        <div class="video-card" data-category="shorts" data-title="Velocity Drop" data-color="#2196F3">
+          <div class="video-card-bg"
+            style="background: linear-gradient(135deg, #0c0c1d 0%, #1a237e 50%, #283593 100%);"></div>
+          <div class="video-card-overlay"></div>
+          <div class="video-card-play">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+          </div>
+          <div class="video-card-info">
+            <div class="video-card-title">Velocity Drop</div>
+            <div class="video-card-category">YouTube Shorts</div>
+            <div class="video-card-platform">YouTube</div>
+          </div>
+          <div class="reflection"></div>
+        </div>
+        <!-- Card 6 -->
+        <div class="video-card" data-category="reels" data-title="Midnight Pulse" data-color="#673AB7">
+          <div class="video-card-bg"
+            style="background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);"></div>
+          <div class="video-card-overlay"></div>
+          <div class="video-card-play">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+          </div>
+          <div class="video-card-info">
+            <div class="video-card-title">Midnight Pulse</div>
+            <div class="video-card-category">Reels</div>
+            <div class="video-card-platform">Instagram</div>
+          </div>
+          <div class="reflection"></div>
+        </div>
+        <!-- Card 7 -->
+        <div class="video-card" data-category="motion" data-title="Particle Storm" data-color="#00BCD4">
+          <div class="video-card-bg" style="background: linear-gradient(135deg, #000428 0%, #004e92 100%);"></div>
+          <div class="video-card-overlay"></div>
+          <div class="video-card-play">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+          </div>
+          <div class="video-card-info">
+            <div class="video-card-title">Particle Storm</div>
+            <div class="video-card-category">Motion Graphics</div>
+            <div class="video-card-platform">After Effects</div>
+          </div>
+          <div class="reflection"></div>
+        </div>
+        <!-- Card 8 -->
+        <div class="video-card" data-category="cinematic" data-title="Ethereal Dreams" data-color="#4CAF50">
+          <div class="video-card-bg"
+            style="background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%);"></div>
+          <div class="video-card-overlay"></div>
+          <div class="video-card-play">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+          </div>
+          <div class="video-card-info">
+            <div class="video-card-title">Ethereal Dreams</div>
+            <div class="video-card-category">Cinematic Edits</div>
+            <div class="video-card-platform">Premiere Pro</div>
+          </div>
+          <div class="reflection"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <div class="lightbox-backdrop"></div>
+      <div class="lightbox-content">
+        <button class="lightbox-close" aria-label="Close lightbox">✕</button>
+        <div
+          style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;padding:2rem;">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(139,92,246,0.6)" stroke-width="1"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3" />
+          </svg>
+          <span style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--text);"
+            class="lightbox-title">Project Name</span>
+          <span style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--primary-light);"
+            class="lightbox-category">Category</span>
+          <p style="font-size:0.875rem;color:var(--subtext);text-align:center;max-width:280px;line-height:1.6;">Video
+            preview will appear here. Replace placeholder cards with your actual video files.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 4 — CREATIVE STATS
+       ============================================ -->
+  <section class="section stats" id="stats">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Creative Journey</span>
+        <h2 class="section-title">A Continuous <span class="text-gradient">Path</span></h2>
+        <p class="section-desc">A continuous path of learning, creating, and mastering the art of visual storytelling.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" data-target="4" data-suffix="+">0</div>
+          <div class="stat-label">Years Learning & Creating</div>
+          <div class="reflection"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-target="8" data-suffix="+">0</div>
+          <div class="stat-label">Completed Projects</div>
+          <div class="reflection"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-target="5" data-suffix="+">0</div>
+          <div class="stat-label">Editing Software Mastered</div>
+          <div class="reflection"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-target="100" data-suffix="%">0</div>
+          <div class="stat-label">Dedication & Passion</div>
+          <div class="reflection"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 5 — CONTACT EXPERIENCE
+       ============================================ -->
+  <section class="section contact" id="contact">
+    <canvas class="contact-particles" id="contactParticles"></canvas>
+    <div class="container contact-wrapper">
+      <div class="contact-header">
+        <h2 class="contact-heading">Let's Build Something <span class="highlight">Amazing</span></h2>
+        <p class="contact-subtext">Ready to transform your content? Let's create something extraordinary together.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Social Channels -->
+        <div class="contact-social">
+          <h3 class="contact-social-title">Get in Touch</h3>
+          <div class="contact-channels">
+            <a href="#" class="contact-channel magnetic" data-cursor-hover>
+              <div class="contact-channel-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#25D366">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+              </div>
+              <div class="contact-channel-info">
+                <div class="contact-channel-name">WhatsApp</div>
+                <div class="contact-channel-handle">Quick Response</div>
+              </div>
+              <span class="contact-channel-arrow">→</span>
+            </a>
+            <a href="https://www.instagram.com/pradumna_fx" target="_blank" rel="noopener noreferrer"
+              class="contact-channel magnetic" data-cursor-hover>
+              <div class="contact-channel-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="url(#igGradient)">
+                  <defs>
+                    <linearGradient id="igGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                      <stop offset="0%" style="stop-color:#feda75" />
+                      <stop offset="25%" style="stop-color:#fa7e1e" />
+                      <stop offset="50%" style="stop-color:#d62976" />
+                      <stop offset="75%" style="stop-color:#962fbf" />
+                      <stop offset="100%" style="stop-color:#4f5bd5" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+              </div>
+              <div class="contact-channel-info">
+                <div class="contact-channel-name">Instagram</div>
+                <div class="contact-channel-handle">@pradumnafx</div>
+              </div>
+              <span class="contact-channel-arrow">→</span>
+            </a>
+            <a href="https://www.youtube.com/@pradumnafx" target="_blank" rel="noopener noreferrer"
+              class="contact-channel magnetic" data-cursor-hover>
+              <div class="contact-channel-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#FF0000">
+                  <path
+                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+              </div>
+              <div class="contact-channel-info">
+                <div class="contact-channel-name">YouTube</div>
+                <div class="contact-channel-handle">PradumnaFx</div>
+              </div>
+              <span class="contact-channel-arrow">→</span>
+            </a>
+
+            <a href="mailto:pradhumnamali3@gmail.com" class="contact-channel magnetic" data-cursor-hover>
+              <div class="contact-channel-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </div>
+              <div class="contact-channel-info">
+                <div class="contact-channel-name">Email</div>
+                <div class="contact-channel-handle">pradhumnamali3@gmail.com</div>
+              </div>
+              <span class="contact-channel-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-panel">
+          <h3 class="contact-form-title">Send a Message</h3>
+          <form id="contactForm" class="contact-form">
+            <div class="contact-form-fields">
+              <div class="form-group">
+                <label class="form-label" for="contactName">Your Name</label>
+                <input type="text" id="contactName" name="name" class="form-input" placeholder="Your Name " required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contactEmail">Email Address</label>
+                <input type="email" id="contactEmail" name="email" class="form-input" placeholder="youare@example.com"
+                  required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contactMessage">Project Details</label>
+                <textarea id="contactMessage" name="message" class="form-input form-textarea"
+                  placeholder="Tell me about your project, timeline, and vision..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" data-cursor-hover>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+                Send Message
+              </button>
+            </div>
+            <div class="form-success">
+              <div class="form-success-icon">✨</div>
+              <div class="form-success-text">Message sent successfully!</div>
+              <p style="color: var(--subtext); margin-top: 0.5rem; font-size: 0.875rem;">I'll get back to you within 24
+                hours.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 6 — SOCIAL MEDIA ORBS
+       ============================================ -->
+  <section class="section social" id="social">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Stay Connected</span>
+        <h2 class="section-title">Follow the <span class="text-gradient">Journey</span></h2>
+        <p class="section-desc">Join the creative community across platforms for behind-the-scenes content and daily
+          inspiration.</p>
+      </div>
+
+      <div class="social-orbs">
+        <a href="https://www.instagram.com/pradumna_fx" target="_blank" rel="noopener noreferrer" class="social-orb"
+          data-platform="instagram" data-cursor-hover aria-label="Instagram">
+          <span class="social-orb-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </span>
+          <span class="social-orb-label">Instagram</span>
+        </a>
+        <a href="https://www.youtube.com/@pradumnafx" target="_blank" rel="noopener noreferrer" class="social-orb"
+          data-platform="youtube" data-cursor-hover aria-label="YouTube">
+          <span class="social-orb-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.35 29 29 0 0 0-.46-5.33z" />
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+            </svg>
+          </span>
+          <span class="social-orb-label">YouTube</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">PradumnaFx</div>
+        <div class="footer-divider"></div>
+        <p class="footer-tagline">Crafted with Creativity & Precision.</p>
+        <p class="footer-copyright">© 2026 PradumnaFx. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       SCRIPTS
+       ============================================ -->
+  <!-- Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@latest/dist/lenis.min.js"></script>
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+
+
+  <!-- App Modules -->
+  <script src="js/particles.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/software.js"></script>
+  <script src="js/portfolio.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Mobile Nav Toggle -->
+  <script>
+    document.getElementById('navToggle')?.addEventListener('click', function () {
+      this.classList.toggle('active');
+      document.getElementById('navLinks')?.classList.toggle('open');
+    });
+  </script>
+</body>
+
+</html>

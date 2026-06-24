@@ -1,0 +1,46 @@
+/* ============================================
+   PRADUMNAFX — FOOTER
+   Minimal Apple-style footer
+   ============================================ */
+
+.footer {
+  position: relative;
+  padding: var(--space-12) 0;
+  border-top: 1px solid var(--glass-border);
+}
+
+.footer-content {
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-4);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.footer-tagline {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+  letter-spacing: var(--ls-wide);
+}
+
+.footer-copyright {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.footer-divider {
+  width: 40px;
+  height: 1px;
+  background: var(--gradient-primary);
+  margin: var(--space-6) auto;
+  opacity: 0.5;
+}

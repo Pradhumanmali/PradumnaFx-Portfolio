@@ -1,0 +1,154 @@
+/* ============================================
+   PRADUMNAFX — SOCIAL MEDIA ORBS
+   Floating 3D glass orbs
+   ============================================ */
+
+.social {
+  position: relative;
+}
+
+.social-orbs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-10);
+  perspective: 800px;
+}
+
+.social-orb {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--glass);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  text-decoration: none;
+  transform-style: preserve-3d;
+  transition:
+    transform var(--duration-slow) var(--ease-out-expo),
+    box-shadow var(--duration-slow) var(--ease-out-expo),
+    border-color var(--duration-normal) ease,
+    background var(--duration-normal) ease;
+}
+
+.social-orb:hover {
+  transform: scale(1.15) rotateY(15deg) rotateX(-5deg);
+  background: var(--glass-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow: 
+    var(--shadow-xl),
+    0 0 40px rgba(139, 92, 246, 0.25),
+    inset 0 0 20px rgba(255, 255, 255, 0.03);
+}
+
+/* Inner glow ring */
+.social-orb::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  opacity: 0;
+  z-index: -1;
+  filter: blur(12px);
+  transition: opacity var(--duration-slow) ease;
+}
+
+.social-orb:hover::before {
+  opacity: 0.4;
+}
+
+/* Reflection highlight */
+.social-orb::after {
+  content: '';
+  position: absolute;
+  top: 8%;
+  left: 15%;
+  width: 40%;
+  height: 30%;
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 255, 255, 0.12) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.social-orb-icon {
+  font-size: 2rem;
+  z-index: 1;
+  transition: transform var(--duration-slow) var(--ease-out-expo);
+}
+
+.social-orb:hover .social-orb-icon {
+  transform: scale(1.1);
+}
+
+.social-orb-label {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--duration-normal) ease, transform var(--duration-normal) ease;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+.social-orb:hover .social-orb-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Platform Colors on hover ── */
+.social-orb[data-platform="instagram"]:hover {
+  box-shadow: var(--shadow-xl), 0 0 40px rgba(225, 48, 108, 0.25);
+}
+
+.social-orb[data-platform="youtube"]:hover {
+  box-shadow: var(--shadow-xl), 0 0 40px rgba(255, 0, 0, 0.20);
+}
+
+.social-orb[data-platform="facebook"]:hover {
+  box-shadow: var(--shadow-xl), 0 0 40px rgba(24, 119, 242, 0.25);
+}
+
+.social-orb[data-platform="linkedin"]:hover {
+  box-shadow: var(--shadow-xl), 0 0 40px rgba(10, 102, 194, 0.25);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .social-orbs {
+    gap: var(--space-6);
+  }
+
+  .social-orb {
+    width: 90px;
+    height: 90px;
+  }
+
+  .social-orb-icon {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .social-orb {
+    width: 72px;
+    height: 72px;
+  }
+}
