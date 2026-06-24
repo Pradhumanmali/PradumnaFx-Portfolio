@@ -50,9 +50,11 @@ function initContact() {
   const form = document.getElementById('contactForm');
   const formContent = document.querySelector('.contact-form-fields');
   const successMsg = document.querySelector('.form-success');
+  const errorMsg = document.querySelector('.form-error');
+  const submitBtn = form?.querySelector('button[type="submit"]');
 
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       // Basic validation
@@ -61,9 +63,13 @@ function initContact() {
       const message = form.querySelector('[name="message"]');
       let valid = true;
 
+      // Reset ARIA states
+      [name, email, message].forEach(input => input.removeAttribute('aria-invalid'));
+
       [name, email, message].forEach(input => {
         if (!input.value.trim()) {
           valid = false;
+          input.setAttribute('aria-invalid', 'true');
           input.style.borderColor = 'var(--error)';
           gsap.fromTo(input, { x: -5 }, { x: 0, duration: 0.4, ease: 'elastic.out(1, 0.3)' });
           setTimeout(() => input.style.borderColor = '', 2000);
@@ -72,38 +78,96 @@ function initContact() {
 
       if (email && email.value && !email.value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
         valid = false;
+        email.setAttribute('aria-invalid', 'true');
         email.style.borderColor = 'var(--error)';
         gsap.fromTo(email, { x: -5 }, { x: 0, duration: 0.4, ease: 'elastic.out(1, 0.3)' });
         setTimeout(() => email.style.borderColor = '', 2000);
       }
 
       if (valid) {
-        // Show success
-        gsap.to(formContent, {
-          opacity: 0,
-          y: -20,
-          duration: 0.4,
-          ease: 'power2.in',
-          onComplete: () => {
-            formContent.style.display = 'none';
-            successMsg.classList.add('show');
-            gsap.from(successMsg, {
-              opacity: 0,
-              scale: 0.9,
-              duration: 0.6,
-              ease: 'back.out(2)'
-            });
-          }
-        });
+        // Set loading state
+        const originalBtnText = submitBtn.innerHTML;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = `
+            <svg class="spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation: spin 1s linear infinite;">
+              <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+            </svg>
+            Sending...
+          `;
+        }
 
-        // Reset after 3 seconds
-        setTimeout(() => {
-          successMsg.classList.remove('show');
-          formContent.style.display = 'block';
-          formContent.style.opacity = '1';
-          formContent.style.transform = '';
-          form.reset();
-        }, 4000);
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: {
+              'Accept': 'application/json'
+            }
+          });
+
+          if (response.ok) {
+            // Show success
+            gsap.to(formContent, {
+              opacity: 0,
+              y: -20,
+              duration: 0.4,
+              ease: 'power2.in',
+              onComplete: () => {
+                formContent.style.display = 'none';
+                if (errorMsg) errorMsg.style.display = 'none';
+                if (successMsg) {
+                  successMsg.classList.add('show');
+                  gsap.from(successMsg, { opacity: 0, scale: 0.9, duration: 0.6, ease: 'back.out(2)' });
+                }
+              }
+            });
+
+            // Reset after 4 seconds
+            setTimeout(() => {
+              if (successMsg) successMsg.classList.remove('show');
+              formContent.style.display = 'block';
+              formContent.style.opacity = '1';
+              formContent.style.transform = '';
+              form.reset();
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+              }
+            }, 4000);
+
+          } else {
+            throw new Error('Formspree returned an error.');
+          }
+        } catch (error) {
+          // Show error
+          gsap.to(formContent, {
+            opacity: 0,
+            y: -20,
+            duration: 0.4,
+            ease: 'power2.in',
+            onComplete: () => {
+              formContent.style.display = 'none';
+              if (successMsg) successMsg.classList.remove('show');
+              if (errorMsg) {
+                errorMsg.style.display = 'flex';
+                gsap.from(errorMsg, { opacity: 0, scale: 0.9, duration: 0.6, ease: 'back.out(2)' });
+              }
+            }
+          });
+
+          // Reset after 4 seconds
+          setTimeout(() => {
+            if (errorMsg) errorMsg.style.display = 'none';
+            formContent.style.display = 'block';
+            formContent.style.opacity = '1';
+            formContent.style.transform = '';
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalBtnText;
+            }
+          }, 4000);
+        }
       }
     });
   }
