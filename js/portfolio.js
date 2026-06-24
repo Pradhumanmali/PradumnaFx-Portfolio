@@ -47,22 +47,20 @@ function initPortfolio() {
   // ── Lightbox ──
   const lightbox = document.getElementById('lightbox');
   const lightboxClose = document.querySelector('.lightbox-close');
-  const lightboxTitle = document.querySelector('.lightbox-title');
-  const lightboxCategory = document.querySelector('.lightbox-category');
-  const lightboxContent = document.querySelector('.lightbox-content');
+  const lightboxVideoContainer = document.querySelector('.lightbox-video-container');
 
   videoCards.forEach(card => {
     card.addEventListener('click', () => {
-      const title = card.dataset.title;
-      const category = card.dataset.category;
+      const videoSrc = card.dataset.video;
       const color = card.dataset.color || '#8B5CF6';
 
-      if (lightboxTitle) lightboxTitle.textContent = title;
-      if (lightboxCategory) lightboxCategory.textContent = category;
-
-      // Set dynamic gradient background for lightbox content
-      if (lightboxContent) {
-        lightboxContent.style.background = `linear-gradient(135deg, ${color}22, #05050599)`;
+      if (lightboxVideoContainer && videoSrc) {
+        // Inject video element dynamically
+        lightboxVideoContainer.innerHTML = `
+          <video src="${videoSrc}" controls autoplay style="width:100%; height:100%; object-fit:contain; border-radius:12px; box-shadow: 0 20px 40px rgba(0,0,0,0.5);"></video>
+        `;
+        // Add subtle background glow based on video theme color
+        lightboxVideoContainer.style.background = `radial-gradient(circle at center, ${color}22 0%, transparent 70%)`;
       }
 
       lightbox.classList.add('active');
@@ -76,6 +74,12 @@ function initPortfolio() {
   function closeLightbox() {
     lightbox.classList.remove('active');
     document.body.style.overflow = '';
+    
+    // Remove video element to stop playback
+    if (lightboxVideoContainer) {
+      lightboxVideoContainer.innerHTML = '';
+    }
+
     if (window.lenisInstance) window.lenisInstance.start();
   }
 
